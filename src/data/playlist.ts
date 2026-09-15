@@ -1,6 +1,6 @@
-import { categories } from "./categories";
-
 import type { Category } from "@/types/playlist-types";
+
+import { categories } from "./categories";
 
 export const playlist = [
   {

@@ -46,11 +46,11 @@ const eslintConfig = defineConfig([
         "error",
         {
           groups: [
+            "type",
             "builtin",
             "external",
             "internal",
             ["parent", "sibling", "index"],
-            "type",
             "unknown",
           ],
           pathGroups: [
@@ -74,8 +74,10 @@ const eslintConfig = defineConfig([
           distinctGroup: true,
           "newlines-between": "always",
           alphabetize: {
-            order: "ignore",
+            order: "asc",
+            caseInsensitive: true,
           },
+          sortTypesGroup: true,
           warnOnUnassignedImports: true,
         },
       ],

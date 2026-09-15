@@ -1,10 +1,10 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+
 import { satoshi } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site-config";
 
 import "./globals.css";
-
-import type { ReactNode } from "react";
-import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

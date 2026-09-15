@@ -1,3 +1,5 @@
+import type { CategoryInfo } from "@/types/playlist-types";
+
 import frame001 from "@/assets/images/horse/frame_001.webp";
 import frame002 from "@/assets/images/horse/frame_002.webp";
 import frame003 from "@/assets/images/horse/frame_003.webp";
@@ -15,8 +17,6 @@ import frame014 from "@/assets/images/horse/frame_014.webp";
 import frame015 from "@/assets/images/horse/frame_015.webp";
 import frame016 from "@/assets/images/horse/frame_016.webp";
 import frame017 from "@/assets/images/horse/frame_017.webp";
-
-import type { CategoryInfo } from "@/types/playlist-types";
 
 export const categories = {
   sundaySilence: {
