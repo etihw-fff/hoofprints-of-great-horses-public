@@ -21,6 +21,7 @@ export function CategoryOrbitPanel({ item, eager = false }: CategoryOrbitPanelPr
         alt={item.title}
         sizes="100px"
         loading={eager ? "eager" : "lazy"}
+        placeholder="blur"
         draggable={false}
         className="object-cover select-none"
       />

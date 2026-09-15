@@ -20,6 +20,7 @@ export function CategoryOrbitPreview({ item }: CategoryOrbitPreviewProps) {
         alt={item.title}
         sizes="(max-width: 282px) calc(100vw - 2rem), 250px"
         loading="eager"
+        placeholder="blur"
         draggable={false}
         className="object-cover select-none"
       />
