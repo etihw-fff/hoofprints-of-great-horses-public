@@ -8,13 +8,21 @@ import Link from "next/link";
 type CategoryOrbitPanelProps = {
   item: CategoryInfo;
   eager?: boolean;
+  onSelect: (href: Route) => void;
 };
 
-export function CategoryOrbitPanel({ item, eager = false }: CategoryOrbitPanelProps) {
+export function CategoryOrbitPanel({ item, eager = false, onSelect }: CategoryOrbitPanelProps) {
   const href = `/${item.id}` as Route;
 
   return (
-    <Link href={href} className="relative block size-full">
+    <Link
+      href={href}
+      onNavigate={(event) => {
+        event.preventDefault();
+        onSelect(href);
+      }}
+      className="relative block size-full"
+    >
       <Image
         fill
         src={item.image}
