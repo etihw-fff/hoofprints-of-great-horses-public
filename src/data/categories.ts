@@ -9,6 +9,12 @@ import frame008 from "@/assets/images/horse/frame_008.webp";
 import frame009 from "@/assets/images/horse/frame_009.webp";
 import frame010 from "@/assets/images/horse/frame_010.webp";
 import frame011 from "@/assets/images/horse/frame_011.webp";
+import frame012 from "@/assets/images/horse/frame_012.webp";
+import frame013 from "@/assets/images/horse/frame_013.webp";
+import frame014 from "@/assets/images/horse/frame_014.webp";
+import frame015 from "@/assets/images/horse/frame_015.webp";
+import frame016 from "@/assets/images/horse/frame_016.webp";
+import frame017 from "@/assets/images/horse/frame_017.webp";
 
 import type { CategoryInfo } from "@/types/playlist-types";
 
@@ -71,31 +77,31 @@ export const categories = {
   tripleTiara: {
     id: "triple-tiara",
     title: "TRIPLE TIARA",
-    image: frame001,
+    image: frame012,
   },
   horseOfTheYear: {
     id: "horse-of-the-year",
     title: "HORSE OF THE YEAR",
-    image: frame002,
+    image: frame013,
   },
   tennoShoSpring: {
     id: "tenno-sho-spring",
     title: "TENNO SHO SPRING",
-    image: frame003,
+    image: frame014,
   },
   tennoShoAutumn: {
     id: "tenno-sho-autumn",
     title: "TENNO SHO AUTUMN",
-    image: frame004,
+    image: frame015,
   },
   takarazukaKinen: {
     id: "takarazuka-kinen",
     title: "TAKARAZUKA KINEN",
-    image: frame005,
+    image: frame016,
   },
   arimaKinen: {
     id: "arima-kinen",
     title: "ARIMA KINEN",
-    image: frame006,
+    image: frame017,
   },
 } satisfies Record<string, CategoryInfo>;
