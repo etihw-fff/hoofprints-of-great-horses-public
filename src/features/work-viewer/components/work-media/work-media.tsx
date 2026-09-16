@@ -205,14 +205,16 @@ export function WorkMedia({
               visibility: "hidden",
             }}
           >
-            <Image
-              src={work.media.end}
-              alt=""
-              fill
-              sizes="(max-width: 767px) calc(100vw - 40px), 48vw"
-              className="object-contain"
-              unoptimized
-            />
+            {hasMediaFrame && (
+              <Image
+                src={work.media.end}
+                alt=""
+                fill
+                sizes="(max-width: 767px) calc(100vw - 40px), 48vw"
+                className="object-contain"
+                unoptimized
+              />
+            )}
           </div>
 
           <div
