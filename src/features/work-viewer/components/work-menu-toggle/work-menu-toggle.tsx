@@ -8,10 +8,15 @@ export function WorkMenuToggle({ isOpen, isEntryReady, onClick }: WorkMenuToggle
   return (
     <button
       type="button"
-      className="pointer-events-auto fixed top-5 right-5 z-50 flex h-9 w-9 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white outline-none select-none focus-visible:ring-1 focus-visible:ring-white md:hidden"
-      style={{
-        visibility: isEntryReady ? "visible" : "hidden",
-      }}
+      className={[
+        "fixed top-5 right-5 z-50 flex h-9 w-9 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white outline-none select-none",
+        "transition-opacity duration-500 ease-out",
+        "focus-visible:ring-1 focus-visible:ring-white",
+        "md:hidden",
+        isEntryReady
+          ? "pointer-events-auto visible opacity-100"
+          : "pointer-events-none invisible opacity-0",
+      ].join(" ")}
       aria-label={isOpen ? "Close work menu" : "Open work menu"}
       aria-expanded={isOpen}
       aria-controls="work-mobile-menu"
