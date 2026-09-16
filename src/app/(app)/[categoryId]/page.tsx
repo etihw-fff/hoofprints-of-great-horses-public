@@ -1,3 +1,27 @@
-export default function CategoryPage() {
-  return null;
+import { notFound } from "next/navigation";
+
+import { WorkViewer } from "@/features/work-viewer/components/work-viewer/work-viewer";
+
+import { playlist } from "@/data/playlist";
+
+type CategoryPageProps = {
+  params: Promise<{
+    categoryId: string;
+  }>;
+};
+
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { categoryId } = await params;
+
+  const category = playlist.find((item) => item.id === categoryId);
+
+  if (!category) {
+    notFound();
+  }
+
+  return (
+    <main className="min-h-svh bg-black md:min-h-[3000vh]">
+      <WorkViewer works={category.works} />
+    </main>
+  );
 }
