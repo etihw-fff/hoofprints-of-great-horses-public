@@ -10,6 +10,14 @@ type CategoryPageProps = {
   }>;
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return playlist.map(({ id }) => ({
+    categoryId: id,
+  }));
+}
+
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { categoryId } = await params;
 
