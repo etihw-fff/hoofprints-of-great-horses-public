@@ -1,61 +1,77 @@
-"use client";
-
-import type { WorkNavigationItem } from "../../types/work-navigation.types";
+import type { RefObject } from "react";
 
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import {
   getNextWorkOrbitAngle,
   getWorkOrbitAngleIncrement,
   getWorkOrbitGeometry,
 } from "./work-orbit.utils";
-import { WorkOrbitItem } from "../work-orbit-item/work-orbit-item";
 
-gsap.registerPlugin(useGSAP);
+const DESKTOP_TWEEN_DURATION = 0.05;
 
-type WorkOrbitProps = {
-  items: WorkNavigationItem[];
-};
+const DESKTOP_TWEEN_EASE = "elastic.out(1, 0.3)";
 
-const TWEEN_DURATION = 0.05;
-const TWEEN_EASE = "elastic.out(1, 0.3)";
+const MOBILE_TWEEN_DURATION = 0.06;
+
+const MOBILE_TWEEN_EASE = "power2.out";
+
+const MOBILE_DRAG_RADIANS_PER_PIXEL = 0.0015;
 
 const RECENTER_MARGIN_VIEWPORTS = 4;
 
-export function WorkOrbit({ items }: WorkOrbitProps) {
-  const orbitRef = useRef<HTMLDivElement>(null);
+const DRAG_THRESHOLD = 6;
 
-  const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+type UseWorkOrbitMotionProps = {
+  orbitRef: RefObject<HTMLDivElement | null>;
+  itemRefs: RefObject<Array<HTMLDivElement | null>>;
+  itemCount: number;
+  isMobileMenuOpen: boolean;
+  isMobileViewport: boolean;
+};
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+export function useWorkOrbitMotion({
+  orbitRef,
+  itemRefs,
+  itemCount,
+  isMobileMenuOpen,
+  isMobileViewport,
+}: UseWorkOrbitMotionProps) {
+  const currentAngleRef = useRef(0);
+
+  const suppressClickRef = useRef(false);
+
+  const suppressClickTimeoutRef = useRef<number | null>(null);
 
   useGSAP(
     () => {
       const orbit = orbitRef.current;
 
-      if (!orbit || items.length === 0) {
+      if (!orbit || itemCount === 0) {
         return;
       }
 
       const elements = itemRefs.current
-        .slice(0, items.length)
+        .slice(0, itemCount)
         .filter((element): element is HTMLDivElement => element !== null);
 
       if (elements.length === 0) {
         return;
       }
 
-      const angleIncrement = getWorkOrbitAngleIncrement(items.length);
+      const useMobileGesture = isMobileViewport && isMobileMenuOpen;
+
+      const angleIncrement = getWorkOrbitAngleIncrement(itemCount);
 
       let geometry = getWorkOrbitGeometry(window.innerWidth, window.innerHeight);
 
       const ringState = {
-        angle: 0,
+        angle: currentAngleRef.current,
       };
 
-      let targetAngle = 0;
+      let targetAngle = currentAngleRef.current;
 
       const applyGeometryStyles = () => {
         orbit.style.setProperty("--work-orbit-item-width", `${geometry.itemWidth}px`);
@@ -79,6 +95,7 @@ export function WorkOrbit({ items }: WorkOrbitProps) {
             x,
             y,
             rotation,
+            force3D: !isMobileViewport,
           });
         });
       };
@@ -98,9 +115,13 @@ export function WorkOrbit({ items }: WorkOrbitProps) {
       });
 
       const angleTo = gsap.quickTo(ringState, "angle", {
-        duration: TWEEN_DURATION,
-        ease: TWEEN_EASE,
-        onUpdate: render,
+        duration: useMobileGesture ? MOBILE_TWEEN_DURATION : DESKTOP_TWEEN_DURATION,
+        ease: useMobileGesture ? MOBILE_TWEEN_EASE : DESKTOP_TWEEN_EASE,
+        onUpdate: () => {
+          currentAngleRef.current = ringState.angle;
+
+          render();
+        },
       });
 
       let previousScrollY = window.scrollY;
@@ -180,6 +201,70 @@ export function WorkOrbit({ items }: WorkOrbitProps) {
         }
       };
 
+      let activePointerId: number | null = null;
+
+      let previousPointerY = 0;
+      let pointerStartY = 0;
+      let didDrag = false;
+
+      const handlePointerDown = (event: PointerEvent) => {
+        if (!useMobileGesture) {
+          return;
+        }
+
+        activePointerId = event.pointerId;
+
+        previousPointerY = event.clientY;
+
+        pointerStartY = event.clientY;
+
+        didDrag = false;
+      };
+
+      const handlePointerMove = (event: PointerEvent) => {
+        if (!useMobileGesture || activePointerId !== event.pointerId) {
+          return;
+        }
+
+        if (Math.abs(event.clientY - pointerStartY) >= DRAG_THRESHOLD) {
+          didDrag = true;
+        }
+
+        const deltaY = previousPointerY - event.clientY;
+
+        previousPointerY = event.clientY;
+
+        if (deltaY === 0) {
+          return;
+        }
+
+        targetAngle -= deltaY * MOBILE_DRAG_RADIANS_PER_PIXEL;
+
+        angleTo(targetAngle);
+      };
+
+      const endPointerGesture = (event: PointerEvent) => {
+        if (activePointerId !== event.pointerId) {
+          return;
+        }
+
+        if (didDrag) {
+          suppressClickRef.current = true;
+
+          if (suppressClickTimeoutRef.current !== null) {
+            window.clearTimeout(suppressClickTimeoutRef.current);
+          }
+
+          suppressClickTimeoutRef.current = window.setTimeout(() => {
+            suppressClickRef.current = false;
+
+            suppressClickTimeoutRef.current = null;
+          }, 0);
+        }
+
+        activePointerId = null;
+      };
+
       const handleResize = () => {
         cancelAnimationFrame(resizeFrame);
 
@@ -203,22 +288,47 @@ export function WorkOrbit({ items }: WorkOrbitProps) {
 
       const previousScrollRestoration = history.scrollRestoration;
 
-      history.scrollRestoration = "manual";
-
-      window.addEventListener("scroll", handleScroll, {
-        passive: true,
-      });
-
       window.addEventListener("resize", handleResize, {
         passive: true,
       });
 
-      recenterScroll();
+      if (useMobileGesture) {
+        orbit.style.touchAction = "none";
+
+        orbit.style.userSelect = "none";
+
+        orbit.addEventListener("pointerdown", handlePointerDown);
+
+        orbit.addEventListener("pointermove", handlePointerMove);
+
+        orbit.addEventListener("pointerup", endPointerGesture);
+
+        orbit.addEventListener("pointercancel", endPointerGesture);
+      } else if (!isMobileViewport) {
+        history.scrollRestoration = "manual";
+
+        window.addEventListener("scroll", handleScroll, {
+          passive: true,
+        });
+
+        recenterScroll();
+      }
 
       return () => {
+        window.removeEventListener("resize", handleResize);
+
         window.removeEventListener("scroll", handleScroll);
 
-        window.removeEventListener("resize", handleResize);
+        orbit.removeEventListener("pointerdown", handlePointerDown);
+
+        orbit.removeEventListener("pointermove", handlePointerMove);
+
+        orbit.removeEventListener("pointerup", endPointerGesture);
+
+        orbit.removeEventListener("pointercancel", endPointerGesture);
+
+        orbit.style.touchAction = "";
+        orbit.style.userSelect = "";
 
         cancelAnimationFrame(recenterFrame1);
 
@@ -226,51 +336,37 @@ export function WorkOrbit({ items }: WorkOrbitProps) {
 
         cancelAnimationFrame(resizeFrame);
 
+        if (suppressClickTimeoutRef.current !== null) {
+          window.clearTimeout(suppressClickTimeoutRef.current);
+
+          suppressClickTimeoutRef.current = null;
+        }
+
         angleTo.tween.kill();
 
-        history.scrollRestoration = previousScrollRestoration;
+        if (!isMobileViewport) {
+          history.scrollRestoration = previousScrollRestoration;
+        }
       };
     },
     {
       scope: orbitRef,
-      dependencies: [items],
+      dependencies: [itemCount, isMobileMenuOpen, isMobileViewport],
       revertOnUpdate: true,
     },
   );
 
-  if (items.length === 0) {
-    return null;
-  }
+  const shouldSuppressClick = () => {
+    if (!suppressClickRef.current) {
+      return false;
+    }
 
-  return (
-    <div
-      ref={orbitRef}
-      className="pointer-events-none fixed inset-0 overflow-hidden"
-      style={{
-        visibility: "hidden",
-      }}
-    >
-      {items.map((item, index) => (
-        <div
-          key={`${item.id}-${index}`}
-          ref={(element) => {
-            itemRefs.current[index] = element;
-          }}
-          className="absolute top-0 left-0 will-change-transform"
-          style={{
-            width: "var(--work-orbit-item-width, 800px)",
-            height: "var(--work-orbit-item-height, 80px)",
-          }}
-        >
-          <WorkOrbitItem
-            title={item.title}
-            isCurrent={index === currentIndex}
-            onSelect={() => {
-              setCurrentIndex(index);
-            }}
-          />
-        </div>
-      ))}
-    </div>
-  );
+    suppressClickRef.current = false;
+
+    return true;
+  };
+
+  return {
+    shouldSuppressClick,
+  };
 }

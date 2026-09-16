@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import type { WorkNavigationItem } from "../../types/work-navigation.types";
+import type { WorkViewerItem } from "../../types/work-viewer.types";
 
 import { WorkOrbit } from "./work-orbit";
 
-const defaultItems: WorkNavigationItem[] = [
+const defaultItems: WorkViewerItem[] = [
   {
     id: "work-01",
     title: "SILENT BLOOM",
@@ -55,7 +55,7 @@ const defaultItems: WorkNavigationItem[] = [
   },
 ];
 
-const manyItems: WorkNavigationItem[] = Array.from(
+const manyItems: WorkViewerItem[] = Array.from(
   {
     length: 20,
   },
@@ -66,7 +66,7 @@ const manyItems: WorkNavigationItem[] = Array.from(
 );
 
 const meta = {
-  title: "Features/Work Navigation/Work Orbit",
+  title: "Features/Work Viewer/Work Orbit",
   component: WorkOrbit,
   parameters: {
     layout: "fullscreen",
@@ -87,17 +87,40 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     items: defaultItems,
+    currentIndex: 0,
+    isEntryReady: true,
+    isInteractive: true,
+    isMobileMenuOpen: false,
+    isMobileViewport: false,
+    onSelect: () => undefined,
+  },
+};
+
+export const CurrentMiddle: Story = {
+  args: {
+    ...Default.args,
+    currentIndex: 5,
   },
 };
 
 export const FewItems: Story = {
   args: {
+    ...Default.args,
     items: defaultItems.slice(0, 6),
   },
 };
 
 export const ManyItems: Story = {
   args: {
+    ...Default.args,
     items: manyItems,
+  },
+};
+
+export const MobileInteraction: Story = {
+  args: {
+    ...Default.args,
+    isMobileMenuOpen: true,
+    isMobileViewport: true,
   },
 };

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { WorkNavigation } from "@/features/work-navigation/components/work-navigation/work-navigation";
+import { WorkViewer } from "@/features/work-viewer/components/work-viewer/work-viewer";
 
 import { playlist } from "@/data/playlist";
 
@@ -20,8 +20,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   return (
-    <main className="min-h-[3000vh] bg-black">
-      <WorkNavigation works={category.works} />
+    <main className="min-h-svh bg-black md:min-h-[3000vh]">
+      <WorkViewer works={category.works} />
     </main>
   );
 }

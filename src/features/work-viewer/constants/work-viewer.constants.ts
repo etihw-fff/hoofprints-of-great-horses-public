@@ -1,0 +1,3 @@
+export const WORK_VIEWER_ENTRY_DELAY_MS = 1000;
+
+export const WORK_VIEWER_MOBILE_BREAKPOINT = 768;
