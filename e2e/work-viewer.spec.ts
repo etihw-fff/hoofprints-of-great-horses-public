@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const CATEGORY_PATH = "/sunday-silence";
+const APP_BASE_PATH = "/hoofprints-of-great-horses";
+const CATEGORY_PATH = `${APP_BASE_PATH}/sunday-silence`;
 
 test.describe("WorkViewer desktop", () => {
   test.beforeEach(async ({ page }) => {
@@ -21,7 +22,7 @@ test.describe("WorkViewer desktop", () => {
       timeout: 3000,
     });
 
-    await expect(backButton).toHaveAttribute("href", "/");
+    await expect(backButton).toHaveAttribute("href", new RegExp(`^${APP_BASE_PATH}/?$`));
 
     await expect(
       page.getByRole("button", {

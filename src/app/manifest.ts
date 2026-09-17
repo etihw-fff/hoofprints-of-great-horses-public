@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, withBasePath } from "@/lib/site-config";
 
 export const dynamic = "force-static";
 
@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: siteConfig.shortName,
     description: siteConfig.description,
 
-    start_url: "/",
+    start_url: `${siteConfig.basePath}/`,
     display: "standalone",
 
     background_color: siteConfig.themeColor,
@@ -18,19 +18,19 @@ export default function manifest(): MetadataRoute.Manifest {
 
     icons: [
       {
-        src: "/icons/icon-192x192.png",
+        src: withBasePath("/icons/icon-192x192.png"),
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512x512.png",
+        src: withBasePath("/icons/icon-512x512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-maskable-512x512.png",
+        src: withBasePath("/icons/icon-maskable-512x512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
