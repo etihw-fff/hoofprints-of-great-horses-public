@@ -12,9 +12,7 @@ const REFERENCE_FRONT_ANCHOR_X = REFERENCE_FRONT_TEXT_START_X + REFERENCE_ITEM_W
 
 const MIN_FRONT_TEXT_START_X = 24;
 
-const ORIGINAL_SCROLL_SPEED = 0.0001;
-
-const ANGLE_PER_VIEWPORT = REFERENCE_VIEWPORT_HEIGHT * ORIGINAL_SCROLL_SPEED;
+const DESKTOP_SCROLL_RADIANS_PER_VIEWPORT = Math.PI / 2;
 
 export type WorkOrbitGeometry = {
   viewportHeight: number;
@@ -84,5 +82,5 @@ export function getNextWorkOrbitAngle(
 ) {
   const normalizedDelta = scrollDeltaY / Math.max(viewportHeight, 1);
 
-  return currentAngle - normalizedDelta * ANGLE_PER_VIEWPORT;
+  return currentAngle - normalizedDelta * DESKTOP_SCROLL_RADIANS_PER_VIEWPORT;
 }

@@ -79,12 +79,12 @@ describe("getWorkOrbitGeometry", () => {
 });
 
 describe("getNextWorkOrbitAngle", () => {
-  it("rotates in the expected direction when scrolling down", () => {
-    expect(getNextWorkOrbitAngle(0, 1080, 1080)).toBeCloseTo(-0.108);
+  it("rotates 90 degrees when scrolling down by one viewport", () => {
+    expect(getNextWorkOrbitAngle(0, 1080, 1080)).toBeCloseTo(-Math.PI / 2);
   });
 
   it("rotates in the opposite direction when scrolling up", () => {
-    expect(getNextWorkOrbitAngle(0, -1080, 1080)).toBeCloseTo(0.108);
+    expect(getNextWorkOrbitAngle(0, -1080, 1080)).toBeCloseTo(Math.PI / 2);
   });
 
   it("keeps one-viewport scroll rotation consistent across viewport heights", () => {

@@ -1,3 +1,5 @@
+import type { Viewport } from "next";
+
 import { notFound } from "next/navigation";
 
 import { WorkViewer } from "@/features/work-viewer/components/work-viewer/work-viewer";
@@ -11,6 +13,10 @@ type CategoryPageProps = {
 };
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
 
 export function generateStaticParams() {
   return playlist.map(({ id }) => ({
@@ -28,7 +34,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   return (
-    <main className="min-h-svh bg-black md:min-h-[3000vh]">
+    <main data-page-theme="dark" className="min-h-svh bg-black md:min-h-[3000vh]">
       <WorkViewer works={category.works} />
     </main>
   );

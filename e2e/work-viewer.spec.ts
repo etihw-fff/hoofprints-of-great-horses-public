@@ -3,6 +3,50 @@ import { expect, test } from "@playwright/test";
 const APP_BASE_PATH = "/hoofprints-of-great-horses";
 const CATEGORY_PATH = `${APP_BASE_PATH}/sunday-silence`;
 
+test.describe("Page themes and fallbacks", () => {
+  test("uses the light page color on the category selection page", async ({ page }) => {
+    await page.goto(`${APP_BASE_PATH}/`);
+
+    await expect(page.locator('meta[name="theme-color"]').last()).toHaveAttribute(
+      "content",
+      "#eaeaea",
+    );
+
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(234, 234, 234)");
+
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(234, 234, 234)");
+  });
+
+  test("uses the dark page color on the work viewer page", async ({ page }) => {
+    await page.goto(CATEGORY_PATH);
+
+    await expect(page.locator('meta[name="theme-color"]').last()).toHaveAttribute(
+      "content",
+      "#000000",
+    );
+
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  });
+
+  test("shows the not-found page for an unknown route", async ({ page }) => {
+    await page.goto(`${APP_BASE_PATH}/this-page/does-not-exist`);
+
+    await expect(
+      page.getByRole("heading", {
+        name: "Page not found",
+      }),
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole("link", {
+        name: "Back to home",
+      }),
+    ).toHaveAttribute("href", new RegExp(`^${APP_BASE_PATH}/?$`));
+  });
+});
+
 test.describe("WorkViewer desktop", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({

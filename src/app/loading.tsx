@@ -1,5 +1,9 @@
-// import { LoadingIndicator } from "@/components/elements/loading-indicator/loading-indicator";
-
 export default function Loading() {
-  return null;
+  return (
+    <main className="flex min-h-svh items-center justify-center bg-black text-white">
+      <p className="animate-pulse text-xs tracking-[0.2em] uppercase" role="status">
+        Loading
+      </p>
+    </main>
+  );
 }
