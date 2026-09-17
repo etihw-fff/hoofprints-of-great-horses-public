@@ -2,7 +2,18 @@
 
 html,
 body {
+  background-color: #000;
   overscroll-behavior: none;
+}
+
+html:has([data-page-theme="light"]),
+body:has([data-page-theme="light"]) {
+  background-color: #eaeaea;
+}
+
+html:has([data-page-theme="dark"]),
+body:has([data-page-theme="dark"]) {
+  background-color: #000;
 }
 
 body {
