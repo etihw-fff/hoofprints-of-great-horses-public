@@ -73,7 +73,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <main className="min-h-[3000vh] bg-black">
+      <main className="min-h-svh overflow-hidden bg-black md:min-h-[3000vh] md:overflow-visible">
         <Story />
       </main>
     ),
@@ -118,6 +118,12 @@ export const ManyItems: Story = {
 };
 
 export const MobileInteraction: Story = {
+  globals: {
+    viewport: {
+      value: "iphone13",
+      isRotated: false,
+    },
+  },
   args: {
     ...Default.args,
     isMobileMenuOpen: true,

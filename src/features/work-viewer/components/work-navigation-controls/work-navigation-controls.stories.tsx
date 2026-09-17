@@ -6,13 +6,15 @@ const meta = {
   title: "Features/Work Viewer/Work Navigation Controls",
   component: WorkNavigationControls,
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
   },
   decorators: [
     (Story) => (
-      <div className="relative h-24 w-[360px] bg-black">
-        <Story />
-      </div>
+      <main className="min-h-svh w-full overflow-hidden bg-black p-4">
+        <div className="relative h-24 w-full">
+          <Story />
+        </div>
+      </main>
     ),
   ],
 } satisfies Meta<typeof WorkNavigationControls>;
