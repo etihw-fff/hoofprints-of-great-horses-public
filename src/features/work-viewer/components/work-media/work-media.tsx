@@ -10,6 +10,8 @@ import { gsap } from "gsap";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { withBasePath } from "@/lib/site-config";
+
 import { useWorkMediaTransition } from "./use-work-media-transition";
 import { getWorkMediaSize } from "./work-media.utils";
 import { WorkNavigationControls } from "../work-navigation-controls/work-navigation-controls";
@@ -170,7 +172,7 @@ export function WorkMedia({
           <video
             key={work.media.main}
             ref={mainVideoRef}
-            src={work.media.main}
+            src={withBasePath(work.media.main)}
             className="absolute inset-0 h-full w-full object-contain"
             style={{
               opacity: 1,
@@ -185,7 +187,7 @@ export function WorkMedia({
           <video
             key={work.media.loop}
             ref={loopVideoRef}
-            src={work.media.loop}
+            src={withBasePath(work.media.loop)}
             className="absolute inset-0 h-full w-full object-contain"
             style={{
               opacity: 0,
@@ -207,7 +209,7 @@ export function WorkMedia({
           >
             {hasMediaFrame && (
               <Image
-                src={work.media.end}
+                src={withBasePath(work.media.end)}
                 alt=""
                 fill
                 sizes="(max-width: 767px) calc(100vw - 40px), 48vw"
@@ -239,9 +241,9 @@ export function WorkMedia({
 
       {nextWork && nextWork.id !== work.id && (
         <div className="absolute h-px w-px overflow-hidden opacity-0">
-          <video src={nextWork.media.main} preload="auto" muted playsInline />
+          <video src={withBasePath(nextWork.media.main)} preload="auto" muted playsInline />
 
-          <video src={nextWork.media.loop} preload="auto" muted playsInline />
+          <video src={withBasePath(nextWork.media.loop)} preload="auto" muted playsInline />
         </div>
       )}
     </div>
