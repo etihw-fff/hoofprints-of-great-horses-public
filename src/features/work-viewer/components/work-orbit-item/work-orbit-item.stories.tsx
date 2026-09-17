@@ -1,18 +1,25 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { CSSProperties } from "react";
 
 import { WorkOrbitItem } from "./work-orbit-item";
+
+const responsiveOrbitItemStyle = {
+  "--work-orbit-font-size": "clamp(26px, 6.8vw, 42px)",
+} as CSSProperties;
 
 const meta = {
   title: "Features/Work Viewer/Work Orbit Item",
   component: WorkOrbitItem,
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
   },
   decorators: [
     (Story) => (
-      <div className="w-[800px] bg-black p-8">
-        <Story />
-      </div>
+      <main className="min-h-svh w-full overflow-hidden bg-black p-4">
+        <div className="h-20 w-full max-w-[800px]" style={responsiveOrbitItemStyle}>
+          <Story />
+        </div>
+      </main>
     ),
   ],
 } satisfies Meta<typeof WorkOrbitItem>;

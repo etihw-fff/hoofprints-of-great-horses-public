@@ -1,5 +1,7 @@
 import type { Preview } from "@storybook/nextjs-vite";
 
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
+
 import "../src/app/globals.css";
 
 const preview: Preview = {
@@ -10,6 +12,9 @@ const preview: Preview = {
     layout: "centered",
     nextjs: {
       appDirectory: true,
+    },
+    viewport: {
+      options: INITIAL_VIEWPORTS,
     },
   },
 };
