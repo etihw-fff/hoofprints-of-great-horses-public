@@ -96,6 +96,14 @@ npm run dev
 
 http://localhost:3000/hoofprints-of-great-horses/ で確認できます。
 
+### フォント
+
+SatoshiはFontshareのCDNから読み込んでいます。
+フォントファイル自体はリポジトリに含めていません。
+
+- [Satoshi](https://www.fontshare.com/fonts/satoshi)
+- [ITF Free Font License](https://www.fontshare.com/licenses/fs-1-1)
+
 ### メディア素材について
 
 作品の再生に使用する動画・終了画像は `public/items/` に配置する構成ですが、これらの素材はGit管理対象に含まれていません。
