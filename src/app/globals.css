@@ -1,4 +1,9 @@
+@import "https://api.fontshare.com/v2/css?f%5B%5D=satoshi%401&display=swap";
 @import "tailwindcss";
+
+:root {
+  --font-satoshi: "Satoshi";
+}
 
 html,
 body {

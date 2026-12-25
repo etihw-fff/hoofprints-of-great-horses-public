@@ -5,7 +5,7 @@ import {
   FallbackScreen,
 } from "@/components/ui/fallback-screen/fallback-screen";
 
-import { satoshi } from "@/lib/fonts";
+import "./globals.css";
 
 type GlobalErrorProps = {
   error: Error & {
@@ -38,7 +38,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       </head>
 
       <body
-        className={satoshi.variable}
         style={{
           margin: 0,
           backgroundColor: "#000000",

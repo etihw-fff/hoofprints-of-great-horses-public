@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-import { satoshi } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site-config";
 
 import "./globals.css";
@@ -43,7 +42,7 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang={siteConfig.lang}>
-      <body className={satoshi.variable}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
