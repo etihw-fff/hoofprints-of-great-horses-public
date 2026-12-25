@@ -1,6 +1,6 @@
 # Hoofprints of Great Horses
 
-[![CI](https://github.com/etihw-fff/hoofprints-of-great-horses/actions/workflows/ci.yml/badge.svg)](https://github.com/etihw-fff/hoofprints-of-great-horses/actions/workflows/ci.yml)
+[![CI](https://github.com/etihw-fff/hoofprints-of-great-horses-public/actions/workflows/ci.yml/badge.svg)](https://github.com/etihw-fff/hoofprints-of-great-horses-public/actions/workflows/ci.yml)
 
 偉大な競走馬たちが残した軌跡を、映像とインタラクティブな表現で辿るビジュアルアーカイブです。
 
